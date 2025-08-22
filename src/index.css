@@ -1,0 +1,106 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  background-color: #191818;
+  color: white;
+  margin: 0;
+  line-height: inherit;
+}
+
+@layer utilities {
+  .center {
+    justify-content: center;
+    align-items: center;
+  }
+  .click-press {
+    animation: press 200ms ease-in-out;
+    transition: transform 0.5s ease-in-out;
+  }
+
+  .click-press2 {
+    animation: press2 200ms ease-in-out;
+    transition: transform 0.5s ease-in-out;
+  }
+  .press-mobile {
+    animation: press-mobile 200ms ease-out;
+    transition: transform 0.5s ease-in-out;
+  }
+}
+
+@keyframes moveGradient {
+  0% {
+    background-position: 50% 0%;
+  }
+  12.5% {
+    background-position: 75% 25%;
+  }
+  25% {
+    background-position: 100% 50%;
+  }
+  37.5% {
+    background-position: 75% 75%;
+  }
+  50% {
+    background-position: 50% 100%;
+  }
+  62.5% {
+    background-position: 25% 75%;
+  }
+  75% {
+    background-position: 0% 50%;
+  }
+  87.5% {
+    background-position: 25% 25%;
+  }
+  100% {
+    background-position: 50% 0%;
+  }
+}
+
+/* Reusable button press */
+@keyframes press {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(0.85);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes press2 {
+  0% {
+    transform: scale(0.8);
+  }
+  50% {
+    transform: scale(0.6);
+  }
+  100% {
+    transform: scale(0.8);
+  }
+}
+
+@keyframes press-mobile {
+  0% {
+    transform: 0.6;
+  }
+  50% {
+    transform: scale(0.5);
+  }
+  100% {
+    transform: 0.6;
+  }
+}
+
+@layer components {
+  .page-container {
+    @apply container mx-auto px-4 sm:px-6 py-8 max-w-7xl;
+  }
+  .square-container {
+    @apply w-screen h-screen  3xl:max-w-full 3xl:max-h-full 4xl:aspect-square 4xl:h-auto mx-auto flex flex-col center  min-h-[768px] max-h-[1080px] bg-radial-gradient;
+  }
+}
